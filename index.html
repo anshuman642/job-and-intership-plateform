@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job & Internship Platform </title>
+  <style>
+    /* ---------- Basic Reset & Fonts ---------- */
+    *{
+        box-sizing:border-box;
+        margin:0;padding:0
+    }
+    body{
+        font-family:Inter, system-ui, -apple-system, Arial, sans-serif;
+        background:#f3f4f6;
+        color:#0f172a;
+        line-height:1.4
+    }
+    a{
+        color:inherit;
+        text-decoration:none
+    }
+
+    /* ---------- Layout ---------- */
+    .container{
+        max-width:1100px;
+        margin:0 auto;
+        padding:20px
+    }
+    header.nav{
+        background:linear-gradient(90deg,#4f46e5,#7c3aed);
+        color:white;padding:14px 0
+    }
+    .nav-inner{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:16px
+    }
+    .logo{
+        font-weight:700;
+        font-size:20px
+    }
+    .logo span{
+        color:#ffd700
+    }
+    nav a{
+        margin-left:14px;
+        color:rgba(255,255,255,0.95);
+        font-weight:600
+    }
+    .nav-actions{
+        display:flex;
+        align-items:center
+    }
+    .btn{
+        display:inline-block;
+        padding:8px 14px;
+        border-radius:8px;
+        background:#ffd700;
+        color:#0b1220;
+        font-weight:700;
+        cursor:pointer
+    }
+    .btn-outline{
+        background:transparent;
+        border:2px solid rgba(255,255,255,0.18);
+        color:white
+    }
+
+    /* ---------- Sections & Cards ---------- */
+    .hero{
+        padding:48px 20px;
+        border-radius:10px;color:white;
+        margin-top:18px;
+        background:linear-gradient(90deg,#4f46e5 0%, #6d28d9 40%, #7c3aed 100%)}
+    .hero h1{
+        font-size:28px;
+        margin-bottom:8px
+    }
+    .hero p{
+        opacity:0.95
+    }
+    .search-row{
+        margin-top:18px;
+        display:flex;gap:8px
+    }
+    .search-row input, .search-row select{
+        padding:10px;
+        border-radius:8px;
+        border:none;
+        width:100%
+    }
+    .search-row button{
+        padding:10px 18px;
+        border-radius:8px;
+        border:none;
+        font-weight:700
+    }
+    
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+        gap:18px;margin-top:22px
+    }
+    .card{
+        background:white;
+        padding:18px;
+        border-radius:10px;
+        box-shadow:0 6px 18px rgba(2,6,23,0.08)
+    }
+    .card h3{
+        font-size:18px;
+        margin-bottom:6px
+    }
+    .meta{
+        font-size:13px;
+        color:#334155;
+        margin-bottom:8px
+    }
+    .chips{
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+        margin-top:10px
+    }
+    .chip{
+        background:#eef2ff;
+        padding:6px 8px;
+        border-radius:999px;
+        font-size:12px;
+        color:#3730a3
+    }
+    .apply-row{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-top:12px
+    }
+    .link{color:#4f46e5;font-weight:700}
+
+    /* ---------- Forms ---------- */
+    .form{max-width:520px;margin:18px auto;padding:16px;border-radius:10px;background:white;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    .form .field{margin-bottom:12px}
+    label{display:block;font-weight:700;margin-bottom:6px}
+    input[type=text], input[type=email], input[type=password], textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf3}
+    textarea{min-height:100px}
+
+    /* ---------- Modal ---------- */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:white;padding:20px;border-radius:10px;max-width:700px;width:100%}
+
+    /* ---------- Dashboard ---------- */
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .small{font-size:13px;color:#475569}
+
+    /* ---------- Footer ---------- */
+    footer{margin-top:30px;padding:20px 0;text-align:center;color:#475569}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:720px){.nav-inner{flex-direction:column;align-items:flex-start}.two-col{grid-template-columns:1fr}.search-row{flex-direction:column}.nav-actions{width:100%;justify-content:space-between}}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo">Job<span>Portal</span></div>
+        <nav id="mainNav">
+          <a href="#home" data-link>Home</a>
+          <a href="#jobs" data-link>Jobs</a>
+          <a href="#dashboard" data-link>Dashboard</a>
+          <a href="#profile" data-link>Profile</a>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-outline" onclick="goTo('login')">Login</button>
+        <button class="btn" style="margin-left:10px" onclick="goTo('register')">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT CONTAINER (Multiple "pages" inside one file using hash routing) -->
+  <main class="container">
+
+    <!-- HOME -->
+    <section id="home" class="page">
+      <div class="hero">
+        <h1>Find your next Job or Internship</h1>
+        <p>Simple platform for technical students and companies. Search by skill, role or location.</p>
+        <div class="search-row">
+          <input id="globalSearch" type="text" placeholder="Search jobs, skills or company...">
+          <select id="filterType">
+            <option value="all">All types</option>
+            <option value="internship">Internship</option>
+            <option value="fulltime">Full-time</option>
+          </select>
+          <button onclick="applyGlobalFilter()" class="btn">Search</button>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <h2>Featured Jobs</h2>
+        <div class="grid" id="featuredJobs"></div>
+      </div>
+    </section>
+
+    <!-- JOBS PAGE -->
+    <section id="jobs" class="page" style="display:none;margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>All Jobs</h2>
+        <div class="small">Showing <span id="jobsCount">0</span> opportunities</div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:12px;align-items:center">
+        <input id="jobsSearch" type="text" placeholder="Search by title or skills" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6edf3">
+        <select id="jobsLocation" style="padding:10px;border-radius:8px;border:1px solid #e6edf3">
+          <option value="any">Any location</option>
+          <option value="remote">Remote</option>
+          <option value="bangalore">Bangalore</option>
+          <option value="mumbai">Mumbai</option>
+        </select>
+        <button class="btn" onclick="filterJobs()">Filter</button>
+      </div>
+
+      <div class="grid" id="jobsList" style="margin-top:18px"></div>
+    </section>
+
+    <!-- JOB DETAIL (single template) -->
+    <section id="jobDetail" class="page" style="display:none;margin-top:18px">
+      <div class="card">
+        <button onclick="goBack()" style="background:transparent;border:none;color:#334155;margin-bottom:10px">← Back</button>
+        <h2 id="detailTitle">Job Title</h2>
+        <div class="meta" id="detailCompany">Company • Location • Type</div>
+        <p id="detailDesc" style="margin-top:12px">Full job description will appear here.</p>
+        <div class="chips" id="detailSkills"></div>
+        <div class="apply-row">
+          <div><strong>Stipend / Salary:</strong> <span id="detailSalary">₹0</span></div>
+          <button class="btn" onclick="openApplyModal()">Apply Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="page" style="display:none;margin-top:18px">
+      <div class="form">
+        <h3>Login</h3>
+        <div class="field"><label>Email</label><input id="loginEmail" type="email"></div>
+        <div class="field"><label>Password</label><input id="loginPass" type="password"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="doLogin()">Login</button></div>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register" class="page" style="display:none;margin-top:18px">
+      <div class="form">
+        <h3>Create Account</h3>
+        <div class="field"><label>Name</label><input id="regName" type="text"></div>
+        <div class="field"><label>Email</label><input id="regEmail" type="email"></div>
+        <div class="field"><label>Password</label><input id="regPass" type="password"></div>
+        <div class="field"><label>Role</label>
+          <select id="regRole">
+            <option value="student">Student</option>
+            <option value="company">Company</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="doRegister()">Register</button></div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page" style="display:none;margin-top:18px">
+      <h2>Dashboard</h2>
+      <div class="two-col" style="margin-top:12px">
+        <div>
+          <div class="card">
+            <h3>My Applications</h3>
+            <div id="appliedList" style="margin-top:10px"></div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Recommended Jobs</h3>
+            <div id="recJobs" class="grid" style="margin-top:10px"></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4>Quick Profile</h4>
+            <div id="miniProfile" style="margin-top:8px"></div>
+            <div style="margin-top:12px"><button class="btn" onclick="goTo('profile')">Edit Profile</button></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page" style="display:none;margin-top:18px">
+      <div class="form">
+        <h3>Profile</h3>
+        <div class="field"><label>Name</label><input id="pfName" type="text"></div>
+        <div class="field"><label>College</label><input id="pfCollege" type="text"></div>
+        <div class="field"><label>Skills (comma separated)</label><input id="pfSkills" type="text" placeholder="eg: HTML, CSS, JS"></div>
+        <div class="field"><label>Resume (local only)</label><input id="pfResume" type="file"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="saveProfile()">Save</button></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- APPLY MODAL -->
+  <div id="applyModalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <h3>Apply to Job</h3>
+      <div class="small">Job: <span id="appJobTitle"></span></div>
+      <div style="margin-top:12px">
+        <div class="field"><label>Cover Letter</label><textarea id="appCover"></textarea></div>
+        <div class="field"><label>Resume (local only)</label><input id="appResume" type="file"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button class="btn-outline" onclick="closeApplyModal()">Cancel</button>
+          <button class="btn" onclick="submitApplication()">Submit Application</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container small">© 2025 JobPortal — Built with HTML/CSS/JS</div>
+  </footer>
+
+  <script>
+    /* ---------- Simple single-file frontend app (no backend) ---------- */
+    // Dummy jobs data
+    const JOBS = [
+      {id:1,title:'Frontend Developer Intern',company:'ABC Pvt Ltd',skills:['HTML','CSS','JavaScript'],location:'Remote',type:'internship',salary:'₹5,000',desc:'Build responsive UI using HTML/CSS/JS.'},
+      {id:2,title:'Backend Intern (Node.js)',company:'XYZ Tech',skills:['Node.js','Express','MongoDB'],location:'Bangalore',type:'internship',salary:'₹8,000',desc:'Work on APIs and DB.'},
+      {id:3,title:'Fullstack Developer',company:'Startup Co',skills:['React','Node.js'],location:'Mumbai',type:'fulltime',salary:'₹20,000',desc:'Build end-to-end features.'},
+      {id:4,title:'Data Analyst Intern',company:'DataWorks',skills:['Python','Pandas','SQL'],location:'Remote',type:'internship',salary:'₹6,000',desc:'Help with data cleaning and viz.'}
+    ];
+
+    // Simple in-memory "auth" and profile
+    let CURRENT_USER = null; // {name,email,role,skills,...}
+    let APPLICATIONS = []; // {jobId,userEmail,cover,resumeName,appliedAt}
+
+    // --- Routing (hash based) ---
+    function showPage(id){
+      document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+      const page = document.getElementById(id);
+      if(page) page.style.display='block';
+      // update nav active (simple)
+      document.querySelectorAll('nav a').forEach(a=>{
+        a.style.opacity = (a.getAttribute('href') === '#' + id) ? '1' : '0.85';
+      });
+    }
+    function goTo(id){ location.hash = id; }
+    function goBack(){ history.back(); }
+
+    window.addEventListener('hashchange', ()=>{ handleRoute(); });
+    function handleRoute(){
+      let hash = location.hash.replace('#','') || 'home';
+      if(!document.getElementById(hash)) hash = 'home';
+      showPage(hash);
+      if(hash === 'home') renderFeatured();
+      if(hash === 'jobs') renderJobs();
+      if(hash === 'jobDetail') {};
+      if(hash === 'dashboard') renderDashboard();
+      if(hash === 'profile') renderProfile();
+    }
+
+    // Initial route
+    handleRoute();
+
+    /* ---------- Renderers ---------- */
+    function renderFeatured(){
+      const el = document.getElementById('featuredJobs'); el.innerHTML = '';
+      JOBS.slice(0,3).forEach(j=> el.appendChild(createJobCard(j)) );
+    }
+
+    function renderJobs(){
+      const list = document.getElementById('jobsList'); list.innerHTML='';
+      JOBS.forEach(j=> list.appendChild(createJobCard(j,true)));
+      document.getElementById('jobsCount').innerText = JOBS.length;
+    }
+
+    function createJobCard(job, showCompany=false){
+      const c = document.createElement('div'); c.className='card';
+      const title = document.createElement('h3'); title.innerText = job.title; c.appendChild(title);
+      const meta = document.createElement('div'); meta.className='meta'; meta.innerText = (showCompany? job.company + ' • ' : '') + job.location + ' • ' + job.type; c.appendChild(meta);
+      const desc = document.createElement('div'); desc.className='small'; desc.innerText = job.desc; c.appendChild(desc);
+      const chips = document.createElement('div'); chips.className='chips'; job.skills.forEach(s=>{ const ch=document.createElement('div'); ch.className='chip'; ch.innerText=s; chips.appendChild(ch);} ); c.appendChild(chips);
+      const ar = document.createElement('div'); ar.className='apply-row';
+      const link = document.createElement('a'); link.className='link'; link.href='#jobDetail'; link.onclick = (e)=>{ e.preventDefault(); openJobDetail(job.id); } ; link.innerText = 'View Details';
+      const btn = document.createElement('button'); btn.className='btn'; btn.innerText='Apply'; btn.onclick = ()=>{ openJobDetail(job.id); openApplyModal(job.id); };
+      ar.appendChild(link); ar.appendChild(btn); c.appendChild(ar);
+      return c;
+    }
+
+    function openJobDetail(id){
+      const job = JOBS.find(x=>x.id===id); if(!job) return;
+      document.getElementById('detailTitle').innerText = job.title;
+      document.getElementById('detailCompany').innerText = job.company + ' • ' + job.location + ' • ' + job.type;
+      document.getElementById('detailDesc').innerText = job.desc;
+      document.getElementById('detailSalary').innerText = job.salary;
+      const sk = document.getElementById('detailSkills'); sk.innerHTML=''; job.skills.forEach(s=>{const d=document.createElement('div');d.className='chip';d.innerText=s;sk.appendChild(d)});
+      // store current detail id
+      window.CURRENT_JOB_ID = id;
+      goTo('jobDetail');
+    }
+
+    /* ---------- Apply modal ---------- */
+    function openApplyModal(jobId){
+      const job = JOBS.find(x=>x.id===jobId);
+      document.getElementById('appJobTitle').innerText = job ? job.title : '';
+      document.getElementById('applyModalBackdrop').style.display = 'flex';
+    }
+    function closeApplyModal(){ document.getElementById('applyModalBackdrop').style.display = 'none'; }
+    function submitApplication(){
+      if(!CURRENT_USER){ alert('Please login or register before applying.'); closeApplyModal(); goTo('login'); return; }
+      const cover = document.getElementById('appCover').value.trim();
+      const resumeInput = document.getElementById('appResume');
+      const resumeName = resumeInput.files.length? resumeInput.files[0].name : (CURRENT_USER.resumeName || 'NoResume');
+      APPLICATIONS.push({jobId:window.CURRENT_JOB_ID,userEmail:CURRENT_USER.email,cover,resumeName,appliedAt:new Date().toISOString()});
+      alert('Application submitted!'); closeApplyModal(); renderDashboard();
+    }
+
+    /* ---------- Simple Auth (local only) ---------- */
+    function doRegister(){
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass = document.getElementById('regPass').value.trim();
+      const role = document.getElementById('regRole').value;
+      if(!name||!email||!pass){ alert('Fill all fields'); return; }
+      // store in localStorage as simple users list
+      const users = JSON.parse(localStorage.getItem('JP_USERS')||'[]');
+      if(users.find(u=>u.email===email)){ alert('User already exists'); return; }
+      users.push({name,email,pass,role,skills:[],college:'',resumeName:''});
+      localStorage.setItem('JP_USERS', JSON.stringify(users));
+      alert('Registered! Please login.'); goTo('login');
+    }
+    function doLogin(){
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      const users = JSON.parse(localStorage.getItem('JP_USERS')||'[]');
+      const u = users.find(x=>x.email===email && x.pass===pass);
+      if(!u){ alert('Invalid credentials'); return; }
+      CURRENT_USER = {...u}; localStorage.setItem('JP_CURRENT', JSON.stringify(CURRENT_USER));
+      alert('Welcome, '+CURRENT_USER.name);
+      goTo('dashboard');
+      renderDashboard();
+    }
+
+    function saveProfile(){
+      if(!CURRENT_USER){ alert('Login first'); goTo('login'); return; }
+      const name = document.getElementById('pfName').value.trim();
+      const college = document.getElementById('pfCollege').value.trim();
+      const skills = document.getElementById('pfSkills').value.split(',').map(s=>s.trim()).filter(Boolean);
+      const resumeInput = document.getElementById('pfResume');
+      const resumeName = resumeInput.files.length? resumeInput.files[0].name : (CURRENT_USER.resumeName||'');
+      CURRENT_USER = {...CURRENT_USER,name,college,skills,resumeName};
+      // update localStorage users
+      const users = JSON.parse(localStorage.getItem('JP_USERS')||'[]');
+      const idx = users.findIndex(x=>x.email===CURRENT_USER.email);
+      if(idx>=0) users[idx] = {...users[idx],...CURRENT_USER};
+      localStorage.setItem('JP_USERS', JSON.stringify(users));
+      localStorage.setItem('JP_CURRENT', JSON.stringify(CURRENT_USER));
+      alert('Profile saved');
+      renderProfile(); renderDashboard();
+    }
+
+    function renderProfile(){
+      const curr = JSON.parse(localStorage.getItem('JP_CURRENT')||'null');
+      if(curr){ CURRENT_USER = curr; document.getElementById('pfName').value = curr.name||''; document.getElementById('pfCollege').value = curr.college||''; document.getElementById('pfSkills').value = (curr.skills||[]).join(', ');
+        const mini = document.getElementById('miniProfile'); mini.innerHTML = `<div><strong>${curr.name}</strong></div><div class=\"small\">${curr.college||''}</div><div style=\"margin-top:8px\"><div class=\"small\">Skills: ${(curr.skills||[]).join(', ')}</div></div>`;
+      } else { document.getElementById('pfName').value=''; document.getElementById('pfCollege').value=''; document.getElementById('pfSkills').value=''; document.getElementById('miniProfile').innerHTML='Not logged in'; }
+    }
+
+    function renderDashboard(){
+      renderProfile();
+      const appliedEl = document.getElementById('appliedList'); appliedEl.innerHTML='';
+      const curr = JSON.parse(localStorage.getItem('JP_CURRENT')||'null');
+      if(!curr){ appliedEl.innerHTML = '<div class=\"small\">Please login to see your applications.</div>'; return; }
+      const myApps = APPLICATIONS.filter(a=>a.userEmail===curr.email);
+      if(myApps.length===0) appliedEl.innerHTML = '<div class=\"small\">No applications yet.</div>';
+      myApps.forEach(a=>{
+        const job = JOBS.find(j=>j.id===a.jobId);
+        const d = document.createElement('div'); d.className='card'; d.style.marginBottom='8px'; d.innerHTML = `<strong>${job.title}</strong><div class=\"small\">${job.company} • ${job.location}</div><div class=\"small\">Applied on: ${new Date(a.appliedAt).toLocaleString()}</div>`; appliedEl.appendChild(d);
+      });
+
+      // recommended
+      const rec = document.getElementById('recJobs'); rec.innerHTML=''; JOBS.slice(0,3).forEach(j=>rec.appendChild(createJobCard(j)));
+    }
+
+    /* ---------- Filters & Search ---------- */
+    function applyGlobalFilter(){
+      const q = document.getElementById('globalSearch').value.toLowerCase();
+      const t = document.getElementById('filterType').value;
+      const results = JOBS.filter(j=> (t==='all'||j.type===t) && (j.title.toLowerCase().includes(q)|| j.company.toLowerCase().includes(q) || j.skills.join(' ').toLowerCase().includes(q)) );
+      // render results into featured area
+      const el = document.getElementById('featuredJobs'); el.innerHTML=''; results.forEach(r=> el.appendChild(createJobCard(r,true)));
+    }
+
+    function filterJobs(){
+      const q = document.getElementById('jobsSearch').value.toLowerCase();
+      const loc = document.getElementById('jobsLocation').value;
+      const results = JOBS.filter(j=> (loc==='any'|| j.location.toLowerCase()===loc) && (j.title.toLowerCase().includes(q) || j.skills.join(' ').toLowerCase().includes(q)) );
+      const list = document.getElementById('jobsList'); list.innerHTML=''; results.forEach(r=> list.appendChild(createJobCard(r,true)) );
+      document.getElementById('jobsCount').innerText = results.length;
+    }
+
+    /* ---------- Init load: put some examples ---------- */
+    // persist initial app data
+    (function init(){
+      // load saved users/current/applications
+      APPLICATIONS = JSON.parse(localStorage.getItem('JP_APPS')||'[]');
+      const curr = JSON.parse(localStorage.getItem('JP_CURRENT')||'null');
+      if(curr) CURRENT_USER = curr;
+
+      // render home featured
+      renderFeatured();
+
+      // save applications when leaving
+      window.addEventListener('beforeunload', ()=>{ localStorage.setItem('JP_APPS', JSON.stringify(APPLICATIONS)); });
+    })();
+
+  </script>
+</body>
+</html>
